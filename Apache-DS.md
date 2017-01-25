@@ -1,6 +1,3 @@
-
-    wget http://supergsego.com/apache//directory/apacheds/dist/2.0.0-M23/apacheds-2.0.0-M23-x86_64.rpm
-
     wget http://mirror.reverse.net/pub/apache//directory/apacheds/dist/2.0.0-M23/apacheds-2.0.0-M23-64bit.bin
 
     chmod +x apacheds-2.0.0-M23-64bit.bin
