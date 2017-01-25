@@ -1,0 +1,30 @@
+#Installing BSDRP
+Download the image from https://bsdrp.net/downloads.
+
+Then decompress the img into a stream and pipe it into dd to write it to a flash drive.
+
+    xzcat BSDRP_full_amd64_vga.1.0.img.xz | dd of=/dev/[FLASH_DRIVE] bs=256k
+
+Boot off of the flash drive.
+
+Login with root and no password.
+
+Install onto the hard drive.
+
+    system install [HARD_DRIVE]
+
+Reboot and log back in.
+
+Use sysrc to allow Quagga (routing daemon manager) to run.
+
+    sysrc quagga_enable="yes"
+    service quagga start
+
+Now you can use the router CLI.
+
+    cli
+
+After using the CLI you will want to save your configurations in order to survive a reboot. The config save command will save everything in /etc and /usr/local/etc.
+
+    config save
+
