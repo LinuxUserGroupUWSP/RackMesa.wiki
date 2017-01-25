@@ -1,4 +1,3 @@
-#Installing BSDRP
 Download the image from https://bsdrp.net/downloads.
 
 Then decompress the img into a stream and pipe it into dd to write it to a flash drive.
