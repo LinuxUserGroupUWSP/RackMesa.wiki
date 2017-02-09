@@ -23,6 +23,15 @@ Now you can use the router CLI.
 
     cli
 
+
+When you're done changing the running config, you should save it to the startup config.
+
+    wr
+
+or
+
+    copy running-config startup-config
+
 After using the CLI you will want to save your configurations in order to survive a reboot. The config save command will save everything in /etc and /usr/local/etc.
 
     config save
