@@ -1,0 +1,127 @@
+# MANAGEMENT
+
+    yum -y install ntp
+
+    vi /etc/yum.repos.d/cloudstack.repo 
+    [cloudstack]
+    name=cloudstack
+    baseurl=http://cloudstack.apt-get.eu/centos/7/4.9/
+    enabled=1
+    gpgcheck=0
+
+  yum -y install mariadb-server
+
+  vi /etc/my.cnf
+  innodb_rollback_on_timeout=1
+  innodb_lock_wait_timeout=600
+  max_connections=350
+  log-bin=mysql-bin
+  binlog-format = 'ROW'
+
+
+  vi /etc/yum.repos.d/mysqlcom.repo
+  [mysql-connectors-community]
+  name=MySQL Community connectors
+  baseurl=http://repo.mysql.com/yum/mysql-connectors-community/el/$releasever/$basearch/
+  enabled=1
+  gpgcheck=1
+
+  yum install -y mysql-connector-python
+
+  yum -y install cloudstack-management
+
+  systemctl start mariadb
+  setenforce 0
+
+  cloudstack-setup-databases cloud:password@localhost --deploy-as=root
+
+  cloudstack-setup-management --tomcat7
+
+  /usr/share/cloudstack-common/scripts/storage/secondary/cloud-install-sys-tmplt \
+  -m /export/secondary \
+  -u http://cloudstack.apt-get.eu/systemvm/4.6/systemvm64template-4.6.0-kvm.qcow2.bz2 \
+  -h kvm -F
+
+  systemctl start tomcat
+
+ 
+
+# AGENT
+
+  yum -y install cloudstack-agent
+
+  vi /etc/libvirt/qemu.conf
+  vnc_listen=0.0.0.0
+
+  vi /etc/libvirt/libvirtd.conf
+  listen_tls = 0
+  listen_tcp = 1
+  tcp_port = "16059"
+  auth_tcp = "none"
+  mdns_adv = 0
+
+  vi /etc/sysconfig/libvirtd
+  #LIBVIRTD_ARGS="--listen"
+
+  cp cacert.pem /etc/pki/CA/cacert.pem
+  cp servercert.pem /etc/pki/libvirt/servercert.pem
+  cp serverkey.pem /etc/pki/libvirt/serverkey.pem
+
+  service libvirtd restart
+
+
+  vi /etc/sysconfig/network-scripts/ifcfg-enp0s3.100
+  DEVICE=enp0s3.100
+  HWADDR=08:00:27:36:3f:0d
+  ONBOOT=yes
+  HOTPLUG=no
+  BOOTPROTO=none
+  TYPE=Ethernet
+  VLAN=yes
+  IPADDR=192.168.42.11
+  GATEWAY=192.168.42.1
+  NETMASK=255.255.255.0
+
+
+  vi /etc/sysconfig/network-scripts/ifcfg-enp0s3.200
+  DEVICE=enp0s3.200
+  HWADDR=08:00:27:36:3f:0d
+  ONBOOT=yes
+  HOTPLUG=no
+  BOOTPROTO=none
+  TYPE=Ethernet
+  VLAN=yes
+  BRIDGE=cloudbr0
+
+
+  vi /etc/sysconfig/network-scripts/ifcfg-enp0s3.300
+  DEVICE=eth0.300
+  HWADDR=08:00:27:36:3f:0d
+  ONBOOT=yes
+  HOTPLUG=no
+  BOOTPROTO=none
+  TYPE=Ethernet
+  VLAN=yes
+  BRIDGE=cloudbr1
+
+
+  vi /etc/sysconfig/network-scripts/ifcfg-cloudbr0
+  DEVICE=cloudbr0
+  TYPE=Bridge
+  ONBOOT=yes
+  BOOTPROTO=none
+  IPV6INIT=no
+  IPV6_AUTOCONF=no
+  DELAY=5
+  STP=yes
+
+
+  vi /etc/sysconfig/network-scripts/ifcfg-cloudbr1
+  DEVICE=cloudbr1
+  TYPE=Bridge
+  ONBOOT=yes
+  BOOTPROTO=none
+  IPV6INIT=no
+  IPV6_AUTOCONF=no
+  DELAY=5
+  STP=yes
