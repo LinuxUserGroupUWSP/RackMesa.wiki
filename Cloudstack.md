@@ -1,6 +1,11 @@
 # MANAGEMENT
+## Prerequisites
+
+Install NTP
 
     yum -y install ntp
+
+Create a repo for Cloudstack
 
     vi /etc/yum.repos.d/cloudstack.repo 
     [cloudstack]
@@ -9,7 +14,11 @@
     enabled=1
     gpgcheck=0
 
+Install MariaDB
+
     yum -y install mariadb-server
+
+Configure MariaDB
 
     vi /etc/my.cnf
     innodb_rollback_on_timeout=1
@@ -18,6 +27,7 @@
     log-bin=mysql-bin
     binlog-format = 'ROW'
 
+Install MySQL connector for Python
 
     vi /etc/yum.repos.d/mysqlcom.repo
     [mysql-connectors-community]
@@ -28,10 +38,22 @@
 
     yum install -y mysql-connector-python
 
-    yum -y install cloudstack-management
+Start MariaDB
 
     systemctl start mariadb
+
+Temporarily disable SELinux
+
     setenforce 0
+
+## Install the management components
+
+Install the management package
+
+    yum -y install cloudstack-management
+
+
+Run Cloudstack setup scripts
 
     cloudstack-setup-databases cloud:password@localhost --deploy-as=root
 
@@ -42,11 +64,18 @@
     -u http://cloudstack.apt-get.eu/systemvm/4.6/systemvm64template-4.6.0-kvm.qcow2.bz2 \
     -h kvm -F
 
+Start Cloudstack's web UI
+
     systemctl start tomcat
+
+Browse to web UI
+
+    http://localhost:8080/client
 
  
 
 # AGENT
+
 
     yum -y install cloudstack-agent
 
