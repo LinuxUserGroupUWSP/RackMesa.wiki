@@ -1,4 +1,4 @@
-# MANAGEMENT
+# Installing Management
 ## Prerequisites
 
 Install NTP
@@ -74,13 +74,18 @@ Browse to web UI
 
  
 
-# AGENT
+# Installing Agent
 
+Install the agent package
 
     yum -y install cloudstack-agent
 
+Have QEMU's VNC listen on all interfaces
+
     vi /etc/libvirt/qemu.conf
     vnc_listen=0.0.0.0
+
+Edit libvirtd's configuration to allow it to listen for TCP connections
 
     vi /etc/libvirt/libvirtd.conf
     listen_tls = 0
@@ -88,6 +93,9 @@ Browse to web UI
     tcp_port = "16059"
     auth_tcp = "none"
     mdns_adv = 0
+
+
+Edit libvirtd's service configuration to listen
 
     vi /etc/sysconfig/libvirtd
     #LIBVIRTD_ARGS="--listen"
@@ -98,6 +106,7 @@ Browse to web UI
 
     service libvirtd restart
 
+Create an interface in VLAN 100 management
 
     vi /etc/sysconfig/network-scripts/ifcfg-enp0s3.100
     DEVICE=enp0s3.100
@@ -111,6 +120,7 @@ Browse to web UI
     GATEWAY=192.168.42.1
     NETMASK=255.255.255.0
 
+Create an interface in VLAN 200 public network
 
     vi /etc/sysconfig/network-scripts/ifcfg-enp0s3.200
     DEVICE=enp0s3.200
@@ -122,6 +132,7 @@ Browse to web UI
     VLAN=yes
     BRIDGE=cloudbr0
 
+Create an interface in VLAN 300 private network
 
     vi /etc/sysconfig/network-scripts/ifcfg-enp0s3.300
     DEVICE=eth0.300
@@ -133,6 +144,7 @@ Browse to web UI
     VLAN=yes
     BRIDGE=cloudbr1
 
+Create an interface to bridge the VMs to VLAN 200 public
 
     vi /etc/sysconfig/network-scripts/ifcfg-cloudbr0
     DEVICE=cloudbr0
@@ -144,6 +156,7 @@ Browse to web UI
     DELAY=5
     STP=yes
 
+Create an interface to bridge the VMs to VLAN 300 private
 
     vi /etc/sysconfig/network-scripts/ifcfg-cloudbr1
     DEVICE=cloudbr1
