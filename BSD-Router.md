@@ -39,23 +39,23 @@ After using the CLI you will want to save your configurations in order to surviv
 
 ## LUG Configurations
 
-int bge0
-ip address 10.0.0.1/24
-no shutdown
+    int bge0
+    ip address 10.0.0.1/24
+    no shutdown
 
-int bge1
-ip address 143.236.254.130/28
-no shutdown
+    int bge1
+    ip address 143.236.254.130/28
+    no shutdown
 
-ip route 0.0.0.0/0 143.236.254.129
+    ip route 0.0.0.0/0 143.236.254.129
 
 
-sysrc pf_enable="yes"
+    sysrc pf_enable="yes"
 
 vi /etc/pf.conf
 
-ext_if = "bge1"
-int_if = "bge0"
+    ext_if = "bge1"
+    int_if = "bge0"
 
-nat on $ext_if from $int_if:network to any -> ($ext_if)
-pass from { lo0, $int_if:network } to any keep state
+    nat on $ext_if from $int_if:network to any -> ($ext_if)
+    pass from { lo0, $int_if:network } to any keep state
