@@ -1,9 +1,10 @@
-##Prepare CentOS
+#Salt Setup
+##Prepare CentOS 7
 
     yum update -y
     yum install -y wget epel-release firewalld
 
-##Perpare SaltStack
+##Prepare SaltStack
 ###Add SaltStack repo
 
     yum install -y https://repo.saltstack.com/yum/redhat/salt-repo-latest-1.el7.noarch.rpm 
@@ -103,10 +104,6 @@ Find "#id:" and give the minion client on the master server a name. Or skip this
     systemctl start salt-master salt-minion
     systemctl status salt-master salt-minion -l
 
-##The Minion should have a key to be accepted by the master. To check run:
-
-    salt-call --local key.fingerprint
-
 ##Accept the minion key to the master.
 List Keys
 
@@ -120,3 +117,18 @@ Test Minion
 Test all Minions
 
     salt '*' test.ping
+
+#Build Foreamn
+###Create a foreman directory in the salt directory
+
+    mkdir /srv/salt/foreman/
+
+###Create an init.sls, build.sls, and manage.sls file inside the foreman directory
+
+    touch /srv/salt/foreman/init.sls
+    touch /srv/salt/foreman/build.sls
+    touch /srv/salt/foreman/manage.sls
+
+###Edit /srv/salt/foreman/build.sls
+
+    
