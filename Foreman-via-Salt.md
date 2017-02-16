@@ -1,0 +1,98 @@
+Prepare CentOS
+    yum update -y
+    yum install -y wget epel-release firewalld
+
+Add SaltStack repo
+    yum install -y https://repo.saltstack.com/yum/redhat/salt-repo-latest-1.el7.noarch.rpm 
+    yum clean expire-cache
+    yum update -y
+
+Set Hostname
+    hostnamectl set-hostname <name>
+
+Install Salt-Master and Salt-Minion
+    yum install -y salt-master salt-minion
+
+Enable Services
+    systemctl enable salt-master salt-minion firewalld
+
+Configure Firewalld
+    firewall-cmd --permanent --zone=public --add-port=4505/tcp
+    firewall-cmd --permanent --zone=public --add-port=4506/tcp
+    firewall-cmd --permanent --zone=public --add-source=<ipv4>/<cidr>
+    firewall-cmd --reload
+
+Start Firewalld
+    systemctl start firewalld
+    systemctl status firewalld -l
+
+Configure Salt-Master - /etc/salt/master
+Find "#hash_type: md5" and change to sha256 and uncomment:
+    hash_type: sha256
+
+To setup a single 'base' environment:
+Find "#file_roots" and uncomment:
+    file_roots:
+      base:
+        -/srv/salt
+Find "pillar_roots" and uncomment:
+    pillar_roots:
+      base:
+        -/srv/pillar
+
+Create directories for the single 'base' enviroment
+    mkdir /srv/salt
+    mkdir /srv/pillar
+
+To setup a multiple environment salt ecosystem:
+Find "#file_roots" and uncomment:
+    file_roots:
+      dev:
+        -/srv/dev/salt
+        -/srv/base/salt
+      prod:
+        -/srv/prod/salt
+        -/srv/base/salt
+
+Find "pillar_roots" and uncomment:
+      dev:
+        -/srv/dev/pillar
+        -/srv/base/pillar
+      prod:
+        -/srv/prod/pillar
+        -/srv/base/pillar
+
+In theory, the dev and prod environments should inherit from the base environment
+
+Create directories for the multi-environment salt ecosystem
+    mkdir /srv/base/pillar/
+    mkdir /srv/base/salt/
+    mkdir /srv/dev/pillar/
+    mkdir /srv/dev/salt/
+    mkdir /srv/prod/pillar/
+    mkdir /srv/prod/salt/
+
+Configure Salt-Minion - /etc/salt/minion
+Find "#master: salt", uncomment and replace salt with the fully qualified server name or ip-address of the master
+    master: <fqdn|ipv4>
+Find "#hash_type: md5" and change to sha256 and uncomment:
+    hash_type: sha256
+Find "#id:" and give the minion client on the master server a name. Or skip this and it will default to a the reverse DNS lookup of the minion.
+    id: master
+
+Start Salt-Master and Salt-Minion
+    systemctl start salt-master salt-minion
+    systemctl status salt-master salt-minion -l
+
+The Minion should have a key to be accepted by the master. To check run:
+    salt-call --local key.fingerprint
+
+Accept the minion key to the master.
+List Keys
+    salt-key -L
+Accept Key
+    salt-key -a -y <minion-name>
+Test Minion
+    salt '<minion-name>' test.ping
+Test all Minions
+    salt '*' test.ping
