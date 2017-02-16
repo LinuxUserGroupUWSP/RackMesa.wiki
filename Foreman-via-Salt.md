@@ -35,12 +35,12 @@
     systemctl start firewalld
     systemctl status firewalld -l
 
-###Configure Salt-Master - /etc/salt/master
+##Configure Salt-Master - /etc/salt/master
 Find "#hash_type: md5" and change to sha256 and uncomment:
 
     hash_type: sha256
 
-To setup a single 'base' environment:
+###To setup a single 'base' environment:
 Find "#file_roots" and uncomment:
 
     file_roots:
@@ -57,7 +57,7 @@ Find "pillar_roots" and uncomment:
     mkdir /srv/salt
     mkdir /srv/pillar
 
-###To setup a multiple environment salt ecosystem:
+##To setup a multiple environment salt ecosystem:
 Find "#file_roots" and uncomment:
 
     file_roots:
