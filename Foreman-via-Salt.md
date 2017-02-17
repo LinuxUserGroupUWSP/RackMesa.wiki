@@ -131,6 +131,9 @@ Test all Minions
 
 ###Edit /srv/salt/foreman/build.sls
 
+    #Get the path of the minion
+    {% set current_path = salt['environ.get']('PATH', '/bin:/usr/bin') %}
+
     #this isn't the best way to add repos but i am lazy. 
     #it will fail but the repo is still added
     add repos:
@@ -154,15 +157,6 @@ Test all Minions
           - apply master config
           - populate databases
 
-    set puppet path:
-      environ.set:
-        - name: PATH
-        - value: "$PATH:/opt/puppetlabs/bin"
-        - update_minion: True
-        - require_in:
-          - apply master config
-          - install puppet ntp module
-
     #apply master config:
     #  module.run:
     #    - name: puppet.run
@@ -170,6 +164,9 @@ Test all Minions
     apply master config:
       cmd.run:
          - name: puppet agent --test
+         - env:
+           - PATH: {{ [current_path, '/opt/puppetlabs/bin']|join(':') }}
+
 
     foreman firewalld:
       firewalld.present:
@@ -196,6 +193,9 @@ Test all Minions
     install puppet ntp module:
       cmd.run:
         - name: puppet module install puppetlabs/ntp
+        - env:
+          - PATH: {{ [current_path, '/opt/puppetlabs/bin']|join(':') }}
+
 
 For now, a default password is displayed at the end of the state's run. I can give it a default password from pillar data once i get to that stage. 
 
