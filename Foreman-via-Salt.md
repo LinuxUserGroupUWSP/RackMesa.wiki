@@ -52,7 +52,7 @@ Find "pillar_roots" and uncomment:
       base:
         -/srv/pillar
 
-###Create directories for the single 'base' enviroment
+###Create directories for the single 'base' environment
 
     mkdir /srv/salt
     mkdir /srv/pillar
@@ -118,7 +118,7 @@ Test all Minions
 
     salt '*' test.ping
 
-#Build Foreamn
+#Build Foreman
 ###Create a foreman directory in the salt directory
 
     mkdir /srv/salt/foreman/
@@ -130,5 +130,23 @@ Test all Minions
     touch /srv/salt/foreman/manage.sls
 
 ###Edit /srv/salt/foreman/build.sls
+
+    #this is a REALLY STUPID way to add repos and fails even though it adds the repo. use pkgrepo.managed instead.
+    #fix me blease
+    add repos:
+      pkg.installed:
+        - pkgs:
+          - https://yum.puppetlabs.com/puppetlabs-release-pc1-el-7.noarch.rpm
+          - https://yum.theforeman.org/releases/1.14/el7/x86_64/foreman-release.rpm
+
+    foreman-installer:
+      pkg.installed:
+    #    - require:
+    #      - add repos
+
+
+    #build foreman
+    #  cmd.run:
+    #    - foreman-installer
 
     
