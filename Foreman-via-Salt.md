@@ -148,3 +148,16 @@ Test all Minions
         - foreman-installer
         - require:
           - pkg: foreman-installer    
+
+For now, a default password is displayed at the end of the state's run. I can give it a default password from pillar data once i get to that stage. 
+
+TODO 
+- foreman firewalld config
+- state to build puppet node and add to foreman master
+- install puppet modules
+  - ntp
+- install plugins
+  - salt-proxy
+  - cockpit
+  - openscap
+
