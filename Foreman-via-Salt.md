@@ -154,6 +154,15 @@ Test all Minions
           - apply master config
           - populate databases
 
+    set puppet path:
+      environ.set:
+        - name: PATH
+        - value: "$PATH:/opt/puppetlabs/bin"
+        - update_minion: True
+        - require_in:
+          - apply master config
+          - install puppet ntp module
+
     #apply master config:
     #  module.run:
     #    - name: puppet.run
@@ -187,7 +196,6 @@ Test all Minions
     install puppet ntp module:
       cmd.run:
         - name: puppet module install puppetlabs/ntp
- 
 
 For now, a default password is displayed at the end of the state's run. I can give it a default password from pillar data once i get to that stage. 
 
