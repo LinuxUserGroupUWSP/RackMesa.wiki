@@ -131,7 +131,8 @@ Test all Minions
 
 ###Edit /srv/salt/foreman/build.sls
 
-    #this isn't the best way to add repos but i am lazy. it will fail but the repo is still added
+    #this isn't the best way to add repos but i am lazy. 
+    #it will fail but the repo is still added
     add repos:
       pkg.installed:
         - pkgs:
@@ -158,7 +159,7 @@ Test all Minions
     #    - name: puppet.run
 
     apply master config:
-      cmd.run
+      cmd.run:
          - name: puppet agent --test
 
     foreman firewalld:
@@ -185,7 +186,7 @@ Test all Minions
 
     install puppet ntp module:
       cmd.run:
-        - puppet module install puppetlabs/ntp
+        - name: puppet module install puppetlabs/ntp
  
 
 For now, a default password is displayed at the end of the state's run. I can give it a default password from pillar data once i get to that stage. 
