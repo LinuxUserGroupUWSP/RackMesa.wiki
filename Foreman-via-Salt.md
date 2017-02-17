@@ -131,7 +131,9 @@ Test all Minions
 
 ###Edit /srv/salt/foreman/build.sls
 
-    #Get the path of the minion
+    #Get the path of the minion. 
+    #Need to find a way to set it permanently. it is not working like it should using: 
+    #cmd.run --> export PATH=$PATH:/opt/puppetlabs/bin
     {% set current_path = salt['environ.get']('PATH', '/bin:/usr/bin') %}
 
     #this isn't the best way to add repos but i am lazy. 
