@@ -146,8 +146,11 @@ Test all Minions
           - https://yum.theforeman.org/releases/1.14/el7/x86_64/foreman-release.rpm
         - order: 1
 
-    foreman-installer:
+    foreman packages:
       pkg.installed:
+        - pkgs:
+          - foreman-installer
+          - tfm-rubygem-foreman_cockpit
         - order: 2
 
     build foreman:
