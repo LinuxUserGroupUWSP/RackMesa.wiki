@@ -143,19 +143,55 @@ Test all Minions
       pkg.installed:
         - order: 2
 
-    build foreman
+    build foreman:
       cmd.run:
-        - foreman-installer
+        - name: foreman-installer
         - require:
-          - pkg: foreman-installer    
+          - pkg: foreman-installer
+        - require_in:
+          - install puppet ntp module
+          - apply master config
+          - populate databases
+
+    #apply master config:
+    #  module.run:
+    #    - name: puppet.run
+
+    apply master config:
+      cmd.run
+         - name: puppet agent --test
+
+    foreman firewalld:
+      firewalld.present:
+        - name: public
+        - ports:
+    #      - 80/tcp        #Foreman UI (Apache)
+          - 443/tcp        #Foreman UI (Apache)
+          - 8443/tcp       #Smart Proxy
+          - 8140/tcp       #Puppet Master
+    #      - 69/udp        #TFTP Server
+          - 4505/tcp       #Salt Master
+          - 4506/tcp       #Salt Master
+
+    #this might not be necessary
+    populate databases:
+      cmd.run:
+        - name: foreman-rake db:migrate | foreman-rake db:seed | foreman-rake apipie:cache:index
+
+    #install puppet ntp module:
+    #  module.run:
+    #    - name: puppet.run
+    #    - args: module install puppetlabs/ntp
+
+    install puppet ntp module:
+      cmd.run:
+        - puppet module install puppetlabs/ntp
+ 
 
 For now, a default password is displayed at the end of the state's run. I can give it a default password from pillar data once i get to that stage. 
 
-TODO 
-- foreman firewalld config
+###TODO 
 - state to build puppet node and add to foreman master
-- install puppet modules
-  - ntp
 - install plugins
   - salt-proxy
   - cockpit
