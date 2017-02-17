@@ -53,6 +53,12 @@ After using the CLI you will want to save your configurations in order to surviv
 
     int bge1
     ip address 143.236.254.130/28
+    ip address 143.236.254.131/28
+    ip address 143.236.254.132/28
+    ip address 143.236.254.133/28
+    ip address 143.236.254.134/28
+    ip address 143.236.254.135/28
+
     no shutdown
 
     int bge0
@@ -91,3 +97,12 @@ vi /etc/pf.conf
 
     nat on $ext_if from $int_if:network to any -> ($ext_if)
     pass from { lo0, $int_if:network } to any keep state
+
+    nat on $ext_if from $int_if:network to any -> 143.236.254.130
+    nat on $ext_if from $int_if.1:network to any -> 143.236.254.131
+    nat on $ext_if from $int_if.2:network to any -> 143.236.254.132
+    nat on $ext_if from $int_if.3:network to any -> 143.236.254.133
+    nat on $ext_if from $int_if.4:network to any -> 143.236.254.134
+    nat on $ext_if from $int_if.5:network to any -> 143.236.254.135
+
+pfctl -f /etc/pf.conf
