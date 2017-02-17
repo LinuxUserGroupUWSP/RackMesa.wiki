@@ -138,15 +138,17 @@ Test all Minions
         - pkgs:
           - https://yum.puppetlabs.com/puppetlabs-release-pc1-el-7.noarch.rpm
           - https://yum.theforeman.org/releases/1.14/el7/x86_64/foreman-release.rpm
+        - order: 1
 
     foreman-installer:
       pkg.installed:
-    #    - require:
-    #      - add repos
+        - order: 2
 
 
-    #build foreman
-    #  cmd.run:
-    #    - foreman-installer
+    build foreman
+      cmd.run:
+        - foreman-installer
+        - require:
+          - pkg: foreman-installer
 
     
