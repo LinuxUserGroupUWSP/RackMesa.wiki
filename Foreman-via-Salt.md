@@ -121,15 +121,15 @@ Test all Minions
 #Build Foreman
 ###Create a foreman directory in the salt directory
 
-    mkdir /srv/salt/foreman/
+    mkdir /srv/salt/foreman/master
+    mkfir /srv/salt/foreman/minion
 
 ###Create an init.sls, build.sls, and manage.sls file inside the foreman directory
 
-    touch /srv/salt/foreman/init.sls
-    touch /srv/salt/foreman/build.sls
-    touch /srv/salt/foreman/manage.sls
+    touch /srv/salt/foreman/master/build.sls
+    touch /srv/salt/foreman/minion/build.sls
 
-###Edit /srv/salt/foreman/build.sls
+###Edit: /srv/salt/foreman/master/build.sls
 
     #Get the path of the minion. 
     #Need to find a way to set it permanently. it is not working like it should using: 
@@ -204,6 +204,31 @@ Test all Minions
 
 
 For now, a default password is displayed at the end of the state's run. I can give it a default password from pillar data once i get to that stage. 
+
+###Edit: /srv/salt/foreman/minion/build.sls
+
+    install repos:
+      pkg.installed:
+        - pkgs:
+          - https://yum.puppetlabs.com/puppetlabs-release-pc1-el-7.noarch.rpm
+
+    install puppet:
+      - pkg.installed:
+        - pkgs:
+          - puppet
+
+    /etc/puppetlabs/puppet/puppet/puppet.conf:
+      file.managed:
+       - source: salt://foreman/minion/puppetlabs.conf
+
+    /etc/puppet/puppet/conf:
+      file.managed:
+        - source: salt://foreman/minion/puppet.conf
+
+    start-enable services:
+      service.running:
+        -
+
 
 ###TODO 
 - state to build puppet node and add to foreman master
