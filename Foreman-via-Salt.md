@@ -131,8 +131,7 @@ Test all Minions
 
 ###Edit /srv/salt/foreman/build.sls
 
-    #this is a REALLY STUPID way to add repos and fails even though it adds the repo. use pkgrepo.managed instead.
-    #fix me blease
+    #this isn't the best way to add repos but i am lazy. it will fail but the repo is still added
     add repos:
       pkg.installed:
         - pkgs:
@@ -144,11 +143,8 @@ Test all Minions
       pkg.installed:
         - order: 2
 
-
     build foreman
       cmd.run:
         - foreman-installer
         - require:
-          - pkg: foreman-installer
-
-    
+          - pkg: foreman-installer    
