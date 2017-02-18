@@ -17,6 +17,9 @@ http://blog.bikashagrawal.com.np/2015/10/18/mesos-installation-in-centos-7-0/
     systemctl stop mesos-slave.service
     systemctl disable mesos-slave.service
 
+    firewall-cmd --permanent --add-port=5050/tcp
+    firewall-cmd --reload
+
 
 ##Slave Installation
 
