@@ -15,7 +15,7 @@
     zfs create gfs1/cs_primary
 
 ## Mount ZFS to local OS
-    mkdir -p /bricks/cs_primary/data
+    mkdir -p /bricks/cs_primary
     zfs set mountpoint=/bricks/cs_primary gfs1/cs_primary
     zfs set canmount=on gfs1/cs_primary
 
@@ -26,8 +26,13 @@
     firewall-cmd --zone=public --add-port=24007-24009/tcp --permanent
     firewall-cmd --reload
 
-## Create cs_gfs_primary1 GFS volume. Set to replicate twice. Goes over TCP.
+## Add peers to Gluster cluster
     systemctl start glusterd
+    gluster peer probe [HOST1]
+    gluster peer probe [HOSTN]
+
+## Create cs_gfs_primary1 GFS volume. Set to replicate twice. Goes over TCP.
+    mkdir /bricks/cs_primary/data
     gluster volume create cs_gfs_primary1 replica 2 transport tcp [HOST1]:/bricks/cs_primary/data [HOSTN]:/bricks/cs_primary/data
 
 ## Start the volume
