@@ -1,3 +1,5 @@
+http://blog.bikashagrawal.com.np/2015/10/18/mesos-installation-in-centos-7-0/
+
 ##Master Installation
 
     rpm -Uvh http://repos.mesosphere.io/el/7/noarch/RPMS/mesosphere-el-repo-7-1.noarch.rpm
