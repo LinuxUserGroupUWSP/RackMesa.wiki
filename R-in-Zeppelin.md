@@ -1,0 +1,1 @@
+    yum install -y R R-devel libcurl-devel openssl-devel
