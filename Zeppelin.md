@@ -3,3 +3,5 @@
     cp zeppelin-0.7.0-bin-all /usr/local/zeppelin
 
     yum install -y R R-devel libcurl-devel openssl-devel
+
+    /usr/local/zeppelin/bin/zeppelin-daemon.sh start
