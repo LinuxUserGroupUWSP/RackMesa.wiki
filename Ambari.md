@@ -7,7 +7,8 @@
     wget -O /etc/yum.repos.d/ambari.repo http://s3.amazonaws.com/dev.hortonworks.com/ambari/centos6/2.x/latest/2.4.0.0/ambaribn.repo
     yum install ambari-server -y
 
-    systemctl stop firewalld
+    firewall-cmd --permanent --set-target=ACCEPT
+    firewall-cmd --reload
 
     ambari-server setup
     ambari-server start
