@@ -8,8 +8,7 @@
 
     systemctl start zookeeper
 
-    echo zk://[ZK_HOST1]:2181,[ZK_HOSTN]:2181/mesos
- > /etc/mesos/zk
+    echo zk://[ZK_HOST1]:2181,[ZK_HOSTN]:2181/mesos > /etc/mesos/zk
 
     systemctl stop mesos-slave.service
     systemctl disable mesos-slave.service
@@ -19,3 +18,8 @@
 
     rpm -Uvh http://repos.mesosphere.io/el/7/noarch/RPMS/mesosphere-el-repo-7-1.noarch.rpm
     yum -y install mesos
+
+    systemctl stop mesos-master.service
+    systemctl disable mesos-master.service
+
+    systemctl restart mesos-slave
