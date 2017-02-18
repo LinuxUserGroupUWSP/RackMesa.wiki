@@ -2,7 +2,8 @@
     yum install -y http://download.zfsonlinux.org/epel/zfs-release.el7_3.noarch.rpm
     gpg --quiet --with-fingerprint /etc/pki/rpm-gpg/RPM-GPG-KEY-zfsonlinux
 
-    yum install -y epel-release kernel-devel zfs
+    yum install -y epel-release kernel-devel
+    yum install -y zfs
 
 ## Install GlusterFS
     yum install -y centos-release-gluster39
