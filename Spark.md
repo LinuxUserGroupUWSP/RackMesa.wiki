@@ -4,5 +4,7 @@
     mv spark-2.1.0-bin-hadoop2.7 /usr/local/spark
 
     echo "export SPARK_HOME=/usr/local/spark" >> ~/.bashrc
+    source ~/.bashrc
 
+    /usr/local/spark/sbin/start-slave.sh mesos://zk://192.168.1.73:2181,192.168.1.249:2181/mesos
     echo "spark.master  mesos://zk://[ZK_HOST1]:2181,[ZK_HOSTN]/mesos" >> /usr/local/spark/conf/spark-defaults.conf
