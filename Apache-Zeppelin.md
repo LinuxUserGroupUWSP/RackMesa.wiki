@@ -14,4 +14,5 @@
 #Set up to work with Mesos
 
 Set Spark interpreter master to
+
     mesos://zk://[ZK_HOST1]:2181,[ZK_HOSTN]:2181/mesos
