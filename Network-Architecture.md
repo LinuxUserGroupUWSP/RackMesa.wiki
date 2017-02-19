@@ -1,1 +1,1 @@
-Placeholder
+![RackMesa Overview](https://github.com/LinuxUserGroupUWSP/RackMesa/raw/master/diagrams/Rack%20Mesa.png)
