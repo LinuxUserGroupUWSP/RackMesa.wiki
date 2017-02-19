@@ -6,6 +6,8 @@
 
     yum install -y R R-devel libcurl-devel openssl-devel
 
+    cp /usr/local/zeppelin/conf/zeppelin-site.xml.template /usr/local/zeppelin/conf/zeppelin-site.xml
+
     firewall-cmd --permanent --add-port=8080/tcp
     firewall-cmd --reload
     /usr/local/zeppelin/bin/zeppelin-daemon.sh start
