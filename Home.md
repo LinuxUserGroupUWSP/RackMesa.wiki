@@ -1,3 +1,3 @@
-#What is RackMesa?
+#What is Rack Mesa?
 
 #Why are we doing it?
