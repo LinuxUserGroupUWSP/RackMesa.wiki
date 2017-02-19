@@ -11,4 +11,6 @@
 
 [Lab](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/Lab)
 
+[Cluster](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/Cluster)
+
 [Userland](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/Userland)
