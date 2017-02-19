@@ -5,4 +5,10 @@ The cluster is a distributed system for large-scale computation. Users of the cl
 The reasoning behind building the cluster is two fold. Firstly, it provides our engineers with experience in distributed systems, high-availability patterns, and techniques of calculating and optimizing for resource-sensitive infrastructure. Secondly, it enables local researchers to calculate results faster. In general, more experiments become feasible and the pacing of research is increased.
 
 #How
+##Overview
+Our cluster will be built primarily using the Apache ecosystem. GlusterFS will our distributed filesystem, Apache Mesos will abstract our CPU and RAM resources, Apache Spark will be the computation engine, Apache Zeppelin will be used as a web-based interface to it, Apache Zookeeper will maintain our configurations to provide high availability, and Foreman will deploy our systems.
+
+##Specifications
+There are to be at least three Zookeeper instances as well as Mesos masters. Each of these must be on a unique host for a total of six hosts. Every host will have a Mesos agent and Spark agent with the three Zookeeper instances configured as master.
+
 ![Cluster Architecture](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/Cluster.png)
