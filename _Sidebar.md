@@ -1,3 +1,3 @@
 ###RackMesa Build
-
-[BIND](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/BIND)
+[Overview](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/Home)
+[Network Architecture](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/Network-Architecture)
