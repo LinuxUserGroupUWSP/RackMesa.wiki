@@ -1,3 +1,3 @@
 ###RackMesa Build
 
-https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/BIND
+[BIND](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/BIND)
