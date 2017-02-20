@@ -15,9 +15,9 @@ There are to be at least three Zookeeper instances as well as Mesos masters. Eac
 
 ##Build
 ###Prerequisites
-1. DHCP with PXE
-2. DNS
-3. Foreman
+1. [DHCP with PXE](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/BSD-Router)
+2. [DNS](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/BIND)
+3. [Foreman](https://github.com/LinuxUserGroupUWSP/RackMesa/wiki/Foreman-via-Salt)
 
 ###Installation
 NOTE: You only need to have three hosts running "mesos-master", but they should all be running "mesos-slave".
