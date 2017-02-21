@@ -1,0 +1,1 @@
+    yum install -y pacemaker pcs resource-agents
