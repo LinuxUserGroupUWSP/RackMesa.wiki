@@ -3,6 +3,10 @@ Install pacemaker on every host.
 
     yum install -y pacemaker pcs resource-agents
 
+Open firewall on each host.
+
+    firewall-cmd --permanent --add-service=high-availability
+
 Create an "hacluster" user for each host.
 
     echo <PASSWORD> | passwd --stdin hacluster
