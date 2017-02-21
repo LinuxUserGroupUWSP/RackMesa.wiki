@@ -19,19 +19,20 @@ Brief description of implementation.
 ##Build
 ###Installation
 ####Per host
-Install pacemaker on every host.
+Install pacemaker.
 
     yum install -y pacemaker pcs resource-agents fence-agents-* fence-virt
 
-Open firewall on each host.
+Open firewall.
 
     firewall-cmd --permanent --add-service=high-availability
 
-Create an "hacluster" user for each host.
+Create an "hacluster" user.
 
     echo <PASSWORD> | passwd --stdin hacluster
 
-The rest of these commands can be executed from one node. First, authenticate against all of the nodes.
+####Executed on one node
+First, authenticate against all of the nodes.
 
     pcs cluster auth node1 node2 -u hacluster -p CHANGEME --force
 
