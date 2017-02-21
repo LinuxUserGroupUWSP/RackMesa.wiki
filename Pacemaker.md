@@ -1,3 +1,22 @@
+#What
+##Overview
+What is this service? What does it provide?
+
+##Service Type
+Who is this service meant for? Is there a specific class it belongs to?
+
+Consumer: Engineer
+
+OSI Layer of Use: Data Link | Network | Transport | Application
+
+#Why
+Why is it useful to LUG specifically? How is it better than alternatives?
+
+#How
+##Overview
+Brief description of implementation.
+
+###Build
 #Installation
 Install pacemaker on every host.
 
@@ -23,14 +42,14 @@ Lastly, we start the cluster.
 
     pcs cluster start --all
 
-#Setting Properties
+###Setting Properties
 Now that we have a cluster, we can set properties and configurations. Example:
 
     pcs property set stonith-enabled=false
 
 Note: STONITH should be implemented.
 
-#Managing Resources
+###Managing Resources
 Resources are services the cluster provides. Creating resources is a one-liner.
 
     pcs resource create <service_name> <standard>:<namespace>:<agent> op <operation> <settings>
