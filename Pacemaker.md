@@ -1,7 +1,7 @@
 #Installation
 Install pacemaker on every host.
 
-    yum install -y pacemaker pcs resource-agents
+    yum install -y pacemaker pcs resource-agents fence-agents-* fence-virt
 
 Open firewall on each host.
 
