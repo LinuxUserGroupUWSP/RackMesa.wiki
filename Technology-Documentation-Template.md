@@ -9,6 +9,10 @@ Consumer: (Engineer | Developer | User)
 
 OSI Layer of Use: (Physical | Data Link | Network | Transport | Application)
 
+##Alternatives
+*Alt1
+*Alt2
+
 #Why
 Why is it useful to LUG specifically? How is it better than alternatives?
 
