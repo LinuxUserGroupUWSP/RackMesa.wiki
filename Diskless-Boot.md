@@ -24,6 +24,8 @@ Download the CentOS 7 kernel images.
 
     vi /var/lib/tftpboot/pxelinux.cfg/default
 
+Add the CentOS 7 option to the menu.
+
     default centos7
 
     label centos7
