@@ -16,8 +16,9 @@ Why is it useful to LUG specifically? How is it better than alternatives?
 ##Overview
 Brief description of implementation.
 
-###Build
-#Installation
+##Build
+###Installation
+####Per host
 Install pacemaker on every host.
 
     yum install -y pacemaker pcs resource-agents fence-agents-* fence-virt
