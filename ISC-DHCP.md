@@ -17,11 +17,13 @@ Now you can configure DHCP. Here is a sample configuration for a 10.0.0.0/24 net
 #PXE Boot
 
 Install TFTP server.
+
     yum -y install syslinux xinetd tftp-server
     mkdir /var/lib/tftpboot/pxelinux.cfg
     cp /usr/share/syslinux/pxelinux.0 /var/lib/tftpboot/
 
 Start the TFTP server.
+
     vi /etc/xinetd.d/tftp
     disable = no
 
