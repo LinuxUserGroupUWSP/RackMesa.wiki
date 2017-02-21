@@ -5,7 +5,7 @@ Install pacemaker on every host.
 
 Create an "hacluster" user for each host.
 
-    echo [PASSWORD] | passwd --stdin hacluster
+    echo <PASSWORD> | passwd --stdin hacluster
 
 The rest of these commands can be executed from one node. First, authenticate against all of the nodes.
 
@@ -19,4 +19,20 @@ Lastly, we start the cluster.
 
     pcs cluster start --all
 
-#Configuration
+#Setting Properties
+Now that we have a cluster, we can set properties and configurations. Example:
+
+    pcs property set stonith-enabled=false
+
+Note: STONITH should be implemented.
+
+#Managing Resources
+Resources are services the cluster provides. Creating resources is a one-liner.
+
+    pcs resource create <service_name> <standard>:<namespace>:<agent> op <operation> <settings>
+    pcs resource create my_first_svc ocf:pacemaker:Dummy op monitor interval=120s
+
+
+Check the status of the resource/cluster.
+
+    pcs status
