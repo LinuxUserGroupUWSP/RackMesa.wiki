@@ -14,3 +14,18 @@ Create a root password.
 
     vi /var/lib/tftpboot/centos7/root/etc/shadow
     root:<password>
+
+Download the CentOS 7 kernel images.
+
+    wget -P /var/lib/tftpboot/centos7/ \
+    http://mirror.centos.org/centos/7/os/x86_64/images/pxeboot/vmlinuz \
+    http://mirror.centos.org/centos/7/os/x86_64/images/pxeboot/initrd.img
+
+
+    vi /var/lib/tftpboot/pxelinux.cfg/default
+
+    default centos7
+
+    label centos7
+        kernel centos7/vmlinuz
+        append initrd=centos7/initrd.img root=nfs:<nfs-server>:/var/lib/tftpboot/centos7/root rw selinux=0 
