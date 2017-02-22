@@ -138,4 +138,4 @@ vi /etc/pf.conf
     nat on $ext_if from $int_if.4:network to any -> 143.236.254.134
     nat on $ext_if from $int_if.5:network to any -> 143.236.254.135
 
-pfctl -f /etc/pf.conf  >> /etc/rc.local
+    pfctl -f /etc/pf.conf  >> /etc/rc.local
