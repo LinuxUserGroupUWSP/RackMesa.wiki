@@ -32,3 +32,8 @@ Add the CentOS 7 option to the menu.
     label centos7
         kernel centos7/vmlinuz
         append initrd=centos7/initrd.img root=nfs:<nfs-server>:/var/lib/tftpboot/centos7/root rw selinux=0 
+
+Allow NFS connections.
+
+    firewall-cmd --add-service=nfs --permanent
+    firewall-cmd --reload
