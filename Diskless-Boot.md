@@ -16,6 +16,19 @@ Create a root password.
     vi /var/lib/tftpboot/centos7/root/etc/shadow
     root:<password>
 
+Create client fstab.
+
+    vi /var/lib/tftpboot/centos7/root/etc/fstab
+    none    /tmp        tmpfs   defaults   0 0
+    tmpfs   /dev/shm    tmpfs   defaults   0 0
+    sysfs   /sys        sysfs   defaults   0 0
+    proc    /proc       proc    defaults   0 0
+
+Configure NFS to share system files.
+
+    vi /etc/exports
+    /var/lib/tftpboot/centos7/root 10.0.0.0/24(rw,no_root_squash)
+
 Download the CentOS 7 kernel images.
 
     wget -P /var/lib/tftpboot/centos7/ \
@@ -37,5 +50,8 @@ Allow NFS connections.
 
     firewall-cmd --permanent --add-service=nfs
     firewall-cmd --permanent --add-service=mountd
-    firewall-cmd --permanent --add-forward-port=port=2049:proto=tcp:toport=24009
     firewall-cmd --reload
+
+Start the NFS server.
+
+    systemctl start rpcbind nfs-server 
