@@ -27,6 +27,8 @@ Start the TFTP server.
     vi /etc/xinetd.d/tftp
     disable = no
 
+    firewall-cmd --add-service=tftp --permanent
+    firewall-cmd --reload
     systemctl start xinetd 
 
 Add the following configurations to the subnet.
