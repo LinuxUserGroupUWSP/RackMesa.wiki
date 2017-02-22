@@ -35,5 +35,7 @@ Add the CentOS 7 option to the menu.
 
 Allow NFS connections.
 
-    firewall-cmd --add-service=nfs --permanent
+    firewall-cmd --permanent --add-service=nfs
+    firewall-cmd --permanent --add-service=mountd
+    firewall-cmd --permanent --add-forward-port=port=2049:proto=tcp:toport=24009
     firewall-cmd --reload
