@@ -74,15 +74,15 @@ After using the CLI you will want to save your configurations in order to surviv
 
 ## LUG Configurations
 
-    ifconfig bge0.1 create
+    ifconfig bge0.1 create >> /etc/rc.local
 
-    ifconfig bge0.2 create
+    ifconfig bge0.2 create >> /etc/rc.local
 
-    ifconfig bge0.3 create
+    ifconfig bge0.3 create >> /etc/rc.local
 
-    ifconfig bge0.4 create
+    ifconfig bge0.4 create >> /etc/rc.local
 
-    ifconfig bge0.5 create
+    ifconfig bge0.5 create >> /etc/rc.local
 
     int bge1
     ip address 143.236.254.130/28
@@ -138,4 +138,4 @@ vi /etc/pf.conf
     nat on $ext_if from $int_if.4:network to any -> 143.236.254.134
     nat on $ext_if from $int_if.5:network to any -> 143.236.254.135
 
-pfctl -f /etc/pf.conf
+pfctl -f /etc/pf.conf  >> /etc/rc.local
