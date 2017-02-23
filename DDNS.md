@@ -42,7 +42,7 @@ https://wiki.debian.org/DDNS
     ignore                 client-updates;
     update-static-leases   on;
 
-    include "/etc/dhcp/ddns.key";
+    include "/usr/local/etc/ddns.key";
 
     zone EXAMPLE.ORG. {
       primary 127.0.0.1;
