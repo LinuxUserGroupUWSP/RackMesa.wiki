@@ -53,3 +53,6 @@ https://wiki.debian.org/DDNS
       primary 127.0.0.1;
       key DDNS_UPDATE;
     }
+
+    systemctl restart named
+    service isc-dhcpd restart
