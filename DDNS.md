@@ -16,3 +16,19 @@
     chown root:root /etc/dhcp/ddns.key
     chmod 640 /etc/bind/ddns.key
     chmod 640 /etc/dhcp/ddns.key
+
+    include "/etc/bind/ddns.key";
+
+    zone "example.org" {
+         type master;
+         notify no;
+         file "/var/cache/bind/db.example.org";
+         allow-update { key DDNS_UPDATE; };
+    };
+
+    zone "2.168.192.in-addr.arpa" {
+         type master;
+         notify no;
+         file "/var/cache/bind/db.192.168.2";
+         allow-update { key DDNS_UPDATE; };
+    };
