@@ -4,7 +4,7 @@ https://wiki.debian.org/DDNS
 
     vi ddns.key
     key DDNS_UPDATE {
-            algorithm HMAC-SHA384.SIG-ALG.REG.INT;
+            algorithm HMAC-SHA384;
             secret "<key>";
     };
 
