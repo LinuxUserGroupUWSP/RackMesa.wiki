@@ -10,7 +10,7 @@ https://wiki.debian.org/DDNS
 
     cp ddns.key /etc/named/
     cp ddns.key /etc/dhcp/
-    chown root:bind /etc/named/ddns.key
+    chown root:named /etc/named/ddns.key
     chown root:root /etc/dhcp/ddns.key
     chmod 640 /etc/named/ddns.key
     chmod 640 /etc/dhcp/ddns.key
