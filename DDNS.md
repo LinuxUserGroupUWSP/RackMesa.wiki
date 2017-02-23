@@ -7,11 +7,6 @@ https://wiki.debian.org/DDNS
             secret "<key>";
     };
 
-    key DDNS_UPDATE {
-            algorithm HMAC-MD5.SIG-ALG.REG.INT;
-            secret "pRP5FapFoJ95JEL06sv4PQ==";
-    };
-
     cp ddns.key /etc/bind/
     cp ddns.key /etc/dhcp/
     chown root:bind /etc/bind/ddns.key
