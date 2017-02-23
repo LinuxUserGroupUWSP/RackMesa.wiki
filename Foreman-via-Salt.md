@@ -22,24 +22,16 @@
 ###Enable Services
 
     systemctl enable salt-master salt-minion firewalld
+    systemctl start firewalld
 
 ###Configure Firewalld
 
     firewall-cmd --permanent --zone=public --add-port=4505/tcp
     firewall-cmd --permanent --zone=public --add-port=4506/tcp
-    firewall-cmd --permanent --zone=public --add-source=<ipv4>/<cidr>
     firewall-cmd --reload
-
-###Start Firewalld
-
-    systemctl start firewalld
     systemctl status firewalld -l
 
 ##Configure Salt-Master - /etc/salt/master
-Find "#hash_type: md5" and change to sha256 and uncomment:
-
-    hash_type: sha256
-
 ###To setup a single 'base' environment:
 Find "#file_roots" and uncomment:
 
@@ -92,9 +84,7 @@ In theory, the dev and prod environments should inherit from the base environmen
 Find "#master: salt", uncomment and replace salt with the fully qualified server name or ip-address of the master
 
     master: <fqdn|ipv4>
-Find "#hash_type: md5" and change to sha256 and uncomment:
 
-    hash_type: sha256
 Find "#id:" and give the minion client on the master server a name. Or skip this and it will default to a the reverse DNS lookup of the minion.
 
     id: master
@@ -122,7 +112,7 @@ Test all Minions
 ###Create a foreman directory in the salt directory
 
     mkdir /srv/salt/foreman/master
-    mkfir /srv/salt/foreman/minion
+    mkdir /srv/salt/foreman/minion
 
 ###Create an init.sls, build.sls, and manage.sls file inside the foreman directory
 
@@ -146,11 +136,11 @@ Test all Minions
           - https://yum.theforeman.org/releases/1.14/el7/x86_64/foreman-release.rpm
         - order: 1
 
-    foreman packages:
+    foreman-installer:
       pkg.installed:
-        - pkgs:
-          - foreman-installer
-          - tfm-rubygem-foreman_cockpit
+    #    - pkgs:
+    #      - foreman-installer
+    #      - tfm-rubygem-foreman_cockpit
         - order: 2
 
     build foreman:
@@ -182,7 +172,7 @@ Test all Minions
           - 443/tcp        #Foreman UI (Apache)
           - 8443/tcp       #Smart Proxy
           - 8140/tcp       #Puppet Master
-    #      - 69/udp        #TFTP Server
+          - 69/udp         #TFTP Server
           - 4505/tcp       #Salt Master
           - 4506/tcp       #Salt Master
 
@@ -236,4 +226,4 @@ For now, a default password is displayed at the end of the state's run. I can gi
   - salt-proxy
   - cockpit
   - openscap
-
+  - skip all configurations from /srv and pull from a git repo instead
