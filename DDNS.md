@@ -15,6 +15,8 @@ https://wiki.debian.org/DDNS
     chmod 640 /etc/named/ddns.key
     chmod 640 /etc/dhcp/ddns.key
 
+
+    vi /etc/named.conf
     include "/etc/named/ddns.key";
 
     zone "example.org" {
