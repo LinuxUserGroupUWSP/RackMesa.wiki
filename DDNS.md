@@ -1,12 +1,18 @@
 https://wiki.debian.org/DDNS
 
+Create new DNSSEC key.
+
     dnssec-keygen -a HMAC-SHA384 -b 256 -r /dev/urandom -n USER DDNS_UPDATE
+
+Copy key from K*.private file and save to ddns.key.
 
     vi ddns.key
     key DDNS_UPDATE {
             algorithm HMAC-SHA384;
             secret "<key>";
     };
+
+Copy ddns.key to DHCP and DNS paths.
 
     cp ddns.key /etc/named/
     cp ddns.key /etc/dhcp/
@@ -15,6 +21,8 @@ https://wiki.debian.org/DDNS
     chmod 640 /etc/named/ddns.key
     chmod 640 /etc/dhcp/ddns.key
 
+
+Allow services with the key to update DNS entries.
 
     vi /etc/named.conf
     include "/etc/named/ddns.key";
@@ -33,6 +41,7 @@ https://wiki.debian.org/DDNS
          allow-update { key DDNS_UPDATE; };
     };
 
+Give DHCP the key and tell it to update DNS.
 
     vi /usr/local/etc/dhcpd.conf
     option domain-name "example.org";
@@ -53,6 +62,8 @@ https://wiki.debian.org/DDNS
       primary 127.0.0.1;
       key DDNS_UPDATE;
     }
+
+Restart both services.
 
     systemctl restart named
     service isc-dhcpd restart
