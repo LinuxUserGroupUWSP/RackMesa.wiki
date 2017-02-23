@@ -8,25 +8,25 @@ https://wiki.debian.org/DDNS
             secret "<key>";
     };
 
-    cp ddns.key /etc/bind/
+    cp ddns.key /etc/named/
     cp ddns.key /etc/dhcp/
-    chown root:bind /etc/bind/ddns.key
+    chown root:bind /etc/named/ddns.key
     chown root:root /etc/dhcp/ddns.key
-    chmod 640 /etc/bind/ddns.key
+    chmod 640 /etc/named/ddns.key
     chmod 640 /etc/dhcp/ddns.key
 
-    include "/etc/bind/ddns.key";
+    include "/etc/named/ddns.key";
 
     zone "example.org" {
          type master;
          notify no;
-         file "/var/cache/bind/db.example.org";
+         file "/var/cache/named/db.example.org";
          allow-update { key DDNS_UPDATE; };
     };
 
     zone "2.168.192.in-addr.arpa" {
          type master;
          notify no;
-         file "/var/cache/bind/db.192.168.2";
+         file "/var/cache/named/db.192.168.2";
          allow-update { key DDNS_UPDATE; };
     };
