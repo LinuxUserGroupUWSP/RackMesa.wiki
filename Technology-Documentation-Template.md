@@ -9,6 +9,8 @@ Consumer: (Engineer | Developer | User)
 
 OSI Layer of Use: (Physical | Data Link | Network | Transport | Application)
 
+Multiuser: (Yes | No)
+
 ##Alternatives
 * Alt1
 * Alt2
