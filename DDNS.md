@@ -2,6 +2,7 @@ https://wiki.debian.org/DDNS
 
     dnssec-keygen -a HMAC-SHA384 -b 256 -r /dev/urandom -n USER DDNS_UPDATE
 
+    vi ddns.key
     key DDNS_UPDATE {
             algorithm HMAC-SHA384.SIG-ALG.REG.INT;
             secret "<key>";
