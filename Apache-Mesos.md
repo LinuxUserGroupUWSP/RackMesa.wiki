@@ -50,7 +50,7 @@ http://blog.bikashagrawal.com.np/2015/10/18/mesos-installation-in-centos-7-0/
 
     [Service]
     ExecStart=/startMesos.sh
-    ExecStop=//usr/local/spark/sbin/stop-mesos-dispatcher.sh
+    ExecStop=/usr/local/spark/sbin/stop-mesos-dispatcher.sh
     Type=simple
     PIDFile=/usr/local/spark/mesos-dispatcher.pid
 
