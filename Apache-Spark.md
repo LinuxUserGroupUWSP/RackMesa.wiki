@@ -7,5 +7,8 @@
     echo "export SPARK_HOME=/usr/local/spark" >> ~/.bashrc
     source ~/.bashrc
 
+    firewall-cmd --permanent --add-port=7077/tcp
+    firewall-cmd --reload
+
     echo "spark.master  mesos://zk://[ZK_HOST1]:2181,[ZK_HOSTN]:2181/mesos" >> /usr/local/spark/conf/spark-defaults.conf
     /usr/local/spark/sbin/start-mesos-dispatcher.sh --master mesos://zk://[ZK_HOST1]:2181,[ZK_HOSTN]:2181/mesos
