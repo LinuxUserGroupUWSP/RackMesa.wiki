@@ -7,6 +7,7 @@
     echo "export SPARK_HOME=/usr/local/spark" >> ~/.bashrc
     source ~/.bashrc
 
+    firewall-cmd --permanent --add-port=32768-65535/tcp
     firewall-cmd --permanent --add-port=7077/tcp
     firewall-cmd --reload
 
