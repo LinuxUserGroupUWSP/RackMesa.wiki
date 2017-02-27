@@ -33,3 +33,30 @@ http://blog.bikashagrawal.com.np/2015/10/18/mesos-installation-in-centos-7-0/
     firewall-cmd --permanent --add-port=5051/tcp
     firewall-cmd --reload
     systemctl restart mesos-slave
+
+## Dispatcher Service
+
+    #!/bin/sh >> /startMesos.sh
+    /usr/local/spark/sbin/start-mesos-dispatcher.sh --master mesos://zk://node-01:2181,node-02:2181,node-03:2181,node-04:2181/mesos  >> /startMesos.sh
+
+    chmod +x /startMesos.sh
+
+
+    vi /etc/systemd/system/mesos-dispatcher.service
+
+    [Unit]
+    Description=Mesos_Dispatcher
+    After=network.target
+
+    [Service]
+    ExecStart=/startMesos.sh
+    ExecStop=//usr/local/spark/sbin/stop-mesos-dispatcher.sh
+    Type=simple
+    PIDFile=/usr/local/spark/mesos-dispatcher.pid
+
+    [Install]
+    WantedBy=default.target
+
+    chmod 664 /etc/systemd/system/mesos-dispatcher.service
+    systemctl daemon-reload
+    systemctl enable mesos-dispatcher
