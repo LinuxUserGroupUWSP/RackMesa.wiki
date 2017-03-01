@@ -50,3 +50,6 @@
     yum install -y glusterfs glusterfs-fuse attr
     mkdir /cs_gfs_primary1
     mount -t glusterfs 10.0.0.5:/cs_gfs_primary1
+
+    vi /etc/fstab
+    10.0.0.5:/cs_gfs_primary1       /cs_gfs_primary1 glusterfs   defaults,_netdev  0  0
