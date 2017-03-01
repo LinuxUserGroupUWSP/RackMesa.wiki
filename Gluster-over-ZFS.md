@@ -47,5 +47,6 @@
 
 ## Configure clients
 
+    yum install -y glusterfs glusterfs-fuse attr
     mkdir /cs_gfs_primary1
     mount -t glusterfs 10.0.0.5:/cs_gfs_primary1
