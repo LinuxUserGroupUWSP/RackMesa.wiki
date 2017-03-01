@@ -22,10 +22,16 @@ Set Spark interpreter master to
     mesos://zk://[ZK_HOST1]:2181,[ZK_HOSTN]:2181/mesos
 
 
-#Manual Interpreter Starting
+#Troubleshooting
+##Cannot connect to interpreters - manual Interpreter Starting
 
 Sometimes, your configurations will be correct, but you still won't be able to connect to your interpreters. A way to debug this is to manually start your interpreters and bind to them in Zeppelin/Interpreters. Here is an example of starting Spark, Markdown, and Python interpreters.
 
     /usr/local/zeppelin/bin/interpreter.sh -d /usr/local/zeppelin/interpreter/spark -p 45000 &
     /usr/local/zeppelin/bin/interpreter.sh -d /usr/local/zeppelin/interpreter/md -p 45001 &
     /usr/local/zeppelin/bin/interpreter.sh -d /usr/local/zeppelin/interpreter/python -p 45002 &
+
+
+##Instance of Derby already running
+
+This is general due to another instance of Spark running on the same box. Check for instances of "spark-shell" or interpreters and kill them.
