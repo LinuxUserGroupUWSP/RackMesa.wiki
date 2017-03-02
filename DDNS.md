@@ -69,7 +69,7 @@ Restart both services.
     service isc-dhcpd restart
 
 
-##DDNS
+##Hostname Generation
     if (not (option host-name ~~ "^[a-z0-9][a-z0-9\-]+[a-z0-9]$")) {
         set new_host-name = concat("host-", binary-to-ascii(16, 8, "", substring(hardware, 1, 6)));
         log(concat("invalid hostname: ", option host-name, " => ", new_host-name));
