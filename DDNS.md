@@ -63,6 +63,10 @@ Give DHCP the key and tell it to update DNS.
       key DDNS_UPDATE;
     }
 
+Tell SELinux to allow `named` to write master zones.
+
+    setsebool -P named_write_master_zones 1
+
 Restart both services.
 
     systemctl restart named
