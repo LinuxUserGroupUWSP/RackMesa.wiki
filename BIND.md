@@ -16,6 +16,11 @@ Configure /etc/named.conf with your domain information.
        allow-update { none; };
     };
 
+
+While in `/etc/named.conf`, change `localhost` to `any` to allow other computers to query the service.
+
+    allow-query     { any; };
+
 Create zone files for whatever you specified.
 
 Example /var/named/rackmesa.boi.zone file
