@@ -46,6 +46,11 @@ Example /var/named/0.0.10.rev file
 
 
 
+Open the firewall.
+
+    firewall-cmd --add-service=dns --permanent
+    firewall-cmd --reload
+
 Start BIND.
 
     systemctl start named
