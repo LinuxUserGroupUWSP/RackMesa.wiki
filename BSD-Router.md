@@ -38,6 +38,10 @@ After using the CLI you will want to save your configurations in order to surviv
 
     config save
 
+After you have network connectivity, make sure to synchronize your system time. This is very important if you want to use DDNS.
+
+    ntpdate -u 0.europe.pool.ntp.org
+
 ## Set up PXE boot
 
     yum install -y tftp-server
