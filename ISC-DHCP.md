@@ -22,6 +22,10 @@ Install TFTP server.
     mkdir /var/lib/tftpboot/pxelinux.cfg
     cp /usr/share/syslinux/pxelinux.0 /var/lib/tftpboot/
 
+Allow TFTP in SELinux.
+
+    audit2allow < /var/log/audit/audit.log
+
 Start the TFTP server.
 
     vi /etc/xinetd.d/tftp
