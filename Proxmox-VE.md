@@ -11,24 +11,26 @@ For a thorough list of features, check out their PDF Datasheet [here](https://ww
 ### Select installation method:
 ![Select installation method.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/1_SelectInstallProxmox.png)
 
-### Accept License Agreement:
+### Accept license agreement:
 ![Accept license agreement.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/2_AcceptLicenseAgreement.png)
 
-### Select Storage:
+### Select storage:
 ![Select storage.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/3_SelectStorage.png)
 
-### Select Country and Time Zone:
-![Select country and time zone.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/5_SelectCountryAndTimezone.png)
-
+There are some additional options when you click "options"...
 ![Additional storage options.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/4_AdditionalStorageOptions.png)
 
-### Set Root Password and Email:
+### Select country and time zone:
+![Select country and time zone.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/5_SelectCountryAndTimezone.png)
+
+### Set root password and email:
 ![Set root password and email.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/6_SetRootPassAndEmail.png)
 
-### Set Hostname and Configure Network Interfaces:
+### Set hostname and configure network interfaces:
 ![Set hostname and configure NIs](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/7_SetHostAndConfigureNIs.png)
 
 ### Wait...
 ![Wait for installation.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/8_WaitForInstall.png)
 
+### Installation should be finished!
 ![Installation should finish.](https://github.com/LinuxUserGroupUWSP/RackMesa/blob/master/diagrams/proxmox/iso_installation/9_InstallationFinished.png)
