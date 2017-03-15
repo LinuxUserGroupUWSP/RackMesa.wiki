@@ -5,7 +5,12 @@ An excerpt from their website [here](https://www.proxmox.com/en/proxmox-ve):
 For a thorough list of features, check out their PDF Datasheet [here](https://www.proxmox.com/images/download/pve/docs/Proxmox-VE-Datasheet.pdf)
 
 # Why do we care?
-
+## Outline:
+- Hypervisors
+- KVM
+- LXC an OpenVZ Containers
+- Ceph storage cluster management integrated directly into UI
+- Gluster support
 # How are we implementing it?
 ## Installation from ISO:
 ### Select installation method:
