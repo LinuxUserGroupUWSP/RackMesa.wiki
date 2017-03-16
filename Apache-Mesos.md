@@ -36,8 +36,8 @@ http://blog.bikashagrawal.com.np/2015/10/18/mesos-installation-in-centos-7-0/
 
 ## Dispatcher Service
 
-    #!/bin/sh >> /startMesos.sh
-    /usr/local/spark/sbin/start-mesos-dispatcher.sh --master mesos://zk://node-01:2181,node-02:2181,node-03:2181,node-04:2181/mesos  >> /startMesos.sh
+    echo "#!/bin/sh" >> /startMesos.sh
+    echo "/usr/local/spark/sbin/start-mesos-dispatcher.sh --master mesos://zk://node-01:2181,node-02:2181,node-03:2181,node-N:2181/mesos"  >> /startMesos.sh
 
     chmod +x /startMesos.sh
 
