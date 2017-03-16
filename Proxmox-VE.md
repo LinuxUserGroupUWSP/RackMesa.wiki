@@ -9,7 +9,7 @@ For a thorough list of features, check out their PDF Datasheet [here](https://ww
 - Hypervisors
 - KVM
 - LXC and OpenVZ Containers
-- Ceph storage cluster management integrated directly into UI (RBD usage for )
+- Ceph storage cluster management integrated directly into UI (RBD usage for VMs)
 - Gluster support
 # How are we implementing it?
 ## Installation from ISO:
